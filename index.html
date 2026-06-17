@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login Form</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+    }
+    .form-container {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px gray;
+      width: 300px;
+    }
+    .form-container h2 {
+      text-align: center;
+    }
+    .form-container label {
+      display: block;
+      margin-top: 10px;
+    }
+    .form-container input, .form-container select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+    }
+    .form-container input[type="radio"] {
+      width: auto;
+      margin-right: 5px;
+    }
+    .form-container input[type="submit"] {
+      margin-top: 15px;
+      background: #007BFF;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .form-container input[type="submit"]:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Login Form</h2>
+    <form name="loginForm" onsubmit="return validateForm()">
+      <label>Email:</label>
+      <input type="text" name="email">
+
+      <label>Password:</label>
+      <input type="password" name="password">
+
+      <label>Mobile No:</label>
+      <input type="text" name="mobile">
+
+      <label>Gender:</label>
+      <input type="radio" name="gender" value="male"> Male <br>
+      <input type="radio" name="gender" value="female"> Female <br>
+      <input type="radio" name="gender" value="na"> Prefer not to answer <br>
+
+      <label>City (Metro):</label>
+      <select name="city">
+        <option value="">--Select City--</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Bengaluru">Bengaluru</option>
+        <option value="Kolkata">Kolkata</option>
+        <option value="Chennai">Chennai</option>
+        <option value="Hyderabad">Hyderabad</option>
+        <option value="Pune">Pune</option>
+      </select>
+
+      <input type="submit" value="Login">
+    </form>
+  </div>
+  <script>
+    function validateForm() {
+      let email = document.forms["loginForm"]["email"].value;
+      let password = document.forms["loginForm"]["password"].value;
+      let mobile = document.forms["loginForm"]["mobile"].value;
+      let gender = document.forms["loginForm"]["gender"].value;
+      let city = document.forms["loginForm"]["city"].value;
+
+      // Email validation
+      let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+      // Mobile validation (must start with 6-9 and be 10 digits)
+      let mobilePattern = /^[6-9][0-9]{9}$/;
+
+      // Password validation (at least one uppercase, one number, one symbol, min 6 chars)
+      let passwordPattern = /^(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*]).{6,}$/;
+
+      if (email == "" || !email.match(emailPattern)) {
+        alert("Please enter a valid email.");
+        return false;
+      }
+      if (password == "" || !password.match(passwordPattern)) {
+        alert("Password must have at least 1 uppercase, 1 number, 1 symbol, and be 6+ characters.");
+        return false;
+      }
+      if (mobile == "" || !mobile.match(mobilePattern)) {
+        alert("Mobile number must start with 6-9 and be 10 digits.");
+        return false;
+      }
+      if (gender == "") {
+        alert("Please select your gender.");
+        return false;
+      }
+      if (city == "") {
+        alert("Please select your city.");
+        return false;
+      }
+
+      alert("Login successful!");
+      return true;
+    }
+  </script>
+</body>
+</html>
